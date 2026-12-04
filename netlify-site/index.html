@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <title>Molecular Studio 3D</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/3dmol@2.4.2/build/3Dmol-min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+  <script src="config.js"></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">M</span><span>Molecular Studio <small>3D</small></span></a>
+    <span class="status"><i></i> Molecular modeling</span>
+  </header>
+  <main class="layout">
+    <section class="intro">
+      <p class="eyebrow">MOLECULAR MODELING WORKSPACE</p>
+      <h1>Build, optimize<br>and explore molecules.</h1>
+      <p class="lede">Generate a 3D structure, follow its geometry optimization, and export the result in common chemistry formats.</p>
+    </section>
+    <section class="workspace">
+      <aside class="panel controls">
+        <div class="panel-heading"><div><p class="eyebrow">01 / INPUT</p><h2>Set up molecule</h2></div></div>
+        <form id="molecule-form">
+          <label for="query">Preset, element, or SMILES</label>
+          <input id="query" name="query" value="water" maxlength="200" required placeholder="e.g. benzene or CCO">
+          <div class="presets" aria-label="Molecule presets">
+            <button type="button" data-preset="water">Water</button><button type="button" data-preset="benzene">Benzene</button><button type="button" data-preset="caffeine">Caffeine</button><button type="button" data-preset="aspirin">Aspirin</button><button type="button" data-preset="glucose">Glucose</button>
+          </div>
+          <label for="force-field">Force field</label>
+          <select id="force-field" name="force_field"><option>MMFF94</option><option>UFF</option></select>
+          <div class="field-row">
+            <div><label for="max-steps">Maximum steps</label><input id="max-steps" name="max_steps" type="number" min="1" max="5000" value="500"></div>
+            <div><label for="tolerance">Tolerance</label><input id="tolerance" name="tolerance" type="number" min="0.0000001" max="0.01" step="any" value="0.000001"></div>
+          </div>
+          <button class="primary" id="run-button" type="submit"><span>Run optimization</span><span aria-hidden="true">↗</span></button>
+          <p class="hint">Accepts preset names, element names or symbols, and valid SMILES.</p>
+        </form>
+        <div id="notice" class="notice" role="status" aria-live="polite">Enter a molecule to get started.</div>
+      </aside>
+      <section class="results">
+        <div class="panel viewer-panel">
+          <div class="panel-heading viewer-heading"><div><p class="eyebrow">02 / STRUCTURE</p><h2 id="molecule-title">Molecule viewer</h2></div><div class="view-actions"><button type="button" class="small-button active" data-view="optimized">Optimized</button><button type="button" class="small-button" data-view="initial">Initial</button></div></div>
+          <div id="viewer" aria-label="Interactive 3D molecule viewer"><div class="viewer-placeholder"><span>◇</span><p>Your 3D structure will appear here</p></div></div>
+          <div class="viewer-foot"><span>Drag to rotate · scroll to zoom</span><span id="atom-count">— atoms</span></div>
+        </div>
+        <div class="stats" id="stats">
+          <article class="stat"><span>Final energy</span><strong id="energy-value">—</strong><small>kcal/mol</small></article>
+          <article class="stat"><span>Energy change</span><strong id="delta-value">—</strong><small>kcal/mol</small></article>
+          <article class="stat"><span>RMSD</span><strong id="rmsd-value">—</strong><small>Å</small></article>
+          <article class="stat"><span>Optimization</span><strong id="converged-value">—</strong><small id="ff-value">Force field —</small></article>
+        </div>
+        <div class="panel chart-panel"><div class="panel-heading"><div><p class="eyebrow">03 / OPTIMIZATION</p><h2>Energy by step</h2></div></div><div class="chart-wrap"><canvas id="energy-chart" aria-label="Energy optimization chart"></canvas></div></div>
+        <div class="panel exports"><div class="panel-heading"><div><p class="eyebrow">04 / EXPORT</p><h2>Download structure</h2></div><button id="download-zip" class="zip-button" type="button" disabled>Download all (.zip)</button></div><div id="download-list" class="download-list"><p class="empty-downloads">Run an optimization to prepare the output files.</p></div></div>
+        <details class="panel report-panel"><summary>Optimization report</summary><pre id="report">No report yet.</pre></details>
+      </section>
+    </section>
+    <footer>Built for molecular exploration · 3D viewer powered by 3Dmol.js</footer>
+  </main>
+</body>
+</html>
